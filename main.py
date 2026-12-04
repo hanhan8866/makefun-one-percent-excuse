@@ -6,12 +6,13 @@ exactly as written, no trailing newline, UTF-8.
 """
 import os
 
-LINE = "Sorry I'm late; my pilot asked which helicopter, and \"mine\" didn't narrow it down."
+LINE = "I had 1% left, but I spent it opening the window that asked you to plug me in."
 
-# The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
-# not only white space. Refuse to write an entry that would be invalid.
-if not (1 <= len(LINE) <= 200 and LINE.strip()):
-    raise SystemExit("entry line fails the 1-200 character gate")
+# Battery-gate self-check: the excuse must be a non-blank line of
+# at least 1 and at most 200 characters, or the program exits.
+LINE_LEN = len(LINE)
+if LINE_LEN < 1 or LINE_LEN > 200 or not LINE.strip():
+    raise SystemExit("battery excuse out of range (1-200 chars)")
 
 
 def main():
